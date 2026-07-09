@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krynox Studios — Tu mundo. Tu comunidad. Tu marca.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+/* ─── RESET & ROOT ─── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg-primary: #0a0f1a;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1c2333;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --glass-bg: rgba(255,255,255,0.03);
+  --glass-border: rgba(255,255,255,0.06);
+  --glass-shine: rgba(255,255,255,0.06);
+  --glass-highlight: rgba(255,255,255,0.12);
+  --blue: #0ea5e9;
+  --blue-hover: #38bdf8;
+  --blue-dim: rgba(14,165,233,0.12);
+  --blue-glow: rgba(14,165,233,0.25);
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --text: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --cyan: #06b6d4;
+  --cyan-dim: rgba(6,182,212,0.12);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font); background: var(--bg-primary); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ─── LIQUID GLASS CARD MIXIN ─── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+.glass::before {
+  content: ''; position: absolute; top: -0.5px; left: 12%; width: 76%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.glass-strong {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(24px) saturate(1.35);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+}
+.glass-strong::before {
+  content: ''; position: absolute; top: -0.5px; left: 10%; width: 80%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+
+/* ─── SECTION BACKGROUND DECORATION ─── */
+.section-deco {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+}
+.section-deco-blob {
+  position: absolute; border-radius: 50%; filter: blur(80px);
+}
+.section-deco-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 1rem; left: 50%; transform: translateX(-50%);
+  z-index: 1000; width: fit-content; max-width: 90%;
+  padding: 0.55rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+  transition: 0.4s;
+  background: #0f172a;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.08);
+  gap: 2rem;
+}
+nav.scrolled {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  padding: 0.45rem 1.5rem;
+}
+.nav-logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
+.nav-logo span { color: var(--cyan); }
+.nav-links { display: flex; gap: 1.5rem; align-items: center; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.6);
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 1.5px; background: var(--cyan); transition: width 0.35s;
+  border-radius: 2px;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--cyan); color: #0f172a !important; padding: 0.45rem 1.1rem;
+  border-radius: 100px; font-weight: 700 !important; font-size: 0.75rem !important;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s !important;
+  letter-spacing: 0.01em;
+}
+.nav-cta:hover { background: #22d3ee !important; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(6,182,212,0.3); }
+.nav-cta::after { display: none !important; }
+.nav-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 4px; z-index: 1001; }
+.nav-toggle span { width: 22px; height: 2px; background: var(--text); transition: 0.3s; border-radius: 2px; }
+.nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; position: relative; overflow: hidden; padding: 2rem;
+  background: var(--bg-primary);
+}
+.hero-canvas { position: absolute; inset: 0; z-index: 0; }
+.hero-band {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: 100vw; height: 75%; z-index: 0;
+  background: linear-gradient(180deg, #06b6d4 0%, #0f172a 100%);
+  pointer-events: none;
+}
+.hero-band::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: url('assets/images/fondo-discreto.png');
+  background-size: cover; background-position: center; opacity: 0.15;
+  mix-blend-mode: overlay; pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(255,255,255,0.12);
+  color: #fff; padding: 0.35rem 1rem; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.8rem; border: 1px solid rgba(255,255,255,0.1);
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 11vw, 7rem); font-weight: 900; line-height: 1;
+  letter-spacing: -0.05em; margin-bottom: 1rem; color: #fff;
+}
+.hero h1 .line { display: block; }
+.hero h1 .accent { background: linear-gradient(135deg, #fff, rgba(255,255,255,0.6)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero p {
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem); color: rgba(255,255,255,0.7);
+  max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.7;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: #fff; color: #0f172a; padding: 0.85rem 2rem;
+  border-radius: 100px; font-weight: 700; font-size: 0.9rem;
+  transition: transform 0.35s, box-shadow 0.35s, background 0.3s;
+  border: none; cursor: pointer; letter-spacing: 0.01em;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,255,255,0.2); background: #f0f4ff; }
+.btn-primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem;
+  position: relative; z-index: 1; justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: center; padding: 1.5rem 2rem 1rem;
+  border-radius: var(--radius); position: relative; overflow: hidden;
+  min-width: 140px;
+  background: linear-gradient(180deg, rgba(6,182,212,0.2) 0%, rgba(15,23,42,0.4) 80%);
+  border: 1px solid rgba(6,182,212,0.12);
+}
+.hero-stat-icon {
+  position: absolute; top: 0.75rem; right: 0.75rem; width: 20px; height: 20px;
+  opacity: 0.2;
+}
+.hero-stat-num { font-size: 2rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+.hero-stat-label { font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+
+/* ─── HERO PARALLAX LAYERS ─── */
+.hero-parallax-bg, .hero-parallax-mid {
+  position: absolute; inset: -100px;
+  pointer-events: none; overflow: hidden;
+  will-change: transform, opacity;
+}
+.hero-parallax-bg { z-index: 0; }
+.hero-parallax-mid { z-index: 0; }
+.hero-blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(100px); opacity: 0.12;
+}
+.hero-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(6,182,212,0.07);
+  pointer-events: none;
+}
+.hero-dot {
+  position: absolute; width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(6,182,212,0.1);
+}
+
+/* ─── MARQUEE ─── */
+.marquee-section {
+  padding: 2.5rem 0; overflow: hidden;
+  background: var(--bg-secondary);
+  border-top: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.marquee-track { display: flex; gap: 4rem; animation: marquee 35s linear infinite; width: max-content; align-items: center; }
+.marquee-track span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ─── SECTION SHARED ─── */
+section { position: relative; }
+.section-wrap { padding: 7rem 2rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.section-label {
+  display: inline-block; color: var(--blue); font-family: var(--font-mono);
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+.section-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem); font-weight: 800;
+  letter-spacing: -0.03em; margin-bottom: 1rem; line-height: 1.15;
+}
+.section-sub {
+  color: var(--text-secondary); max-width: 520px; line-height: 1.7;
+  font-size: 0.95rem;
+}
+.section-title-wide { max-width: 680px; }
+
+/* ─── SERVICES ─── */
+.bg-section-alt { background: var(--bg-secondary); }
+.bg-section-mid { background: var(--bg-tertiary); }
+
+.services-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem;
+}
+.service-card {
+  padding: 2.5rem; border-radius: var(--radius);
+  background: var(--bg-card);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  transition: background 0.4s, border-color 0.4s, transform 0.5s;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: -0.5px; left: 12%; width: 76%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.service-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(14,165,233,0.18);
+  transform: translateY(-3px);
+}
+.service-card-inner { position: relative; z-index: 1; }
+.service-num {
+  font-family: var(--font-mono); font-size: 3rem; font-weight: 600;
+  color: rgba(6,182,212,0.5); line-height: 1; margin-bottom: 1rem;
+}
+.service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+.service-card p { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.7; }
+.service-card-shine {
+  position: absolute; top: -50%; right: -50%; width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 70%);
+  transition: opacity 0.6s; opacity: 0; pointer-events: none;
+}
+.service-card:hover .service-card-shine { opacity: 1; }
+
+/* ─── DEVELOPMENT — FULL-BLEED ─── */
+.dev-section-full {
+  padding: 7rem 2rem;
+  background: var(--bg-secondary);
+  position: relative; overflow: hidden;
+}
+.dev-bg-pattern {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 15% 40%, rgba(14,165,233,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 60%, rgba(14,165,233,0.04) 0%, transparent 60%);
+}
+.dev-bg-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255,255,255,0.02) 80px, rgba(255,255,255,0.02) 81px),
+    repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.02) 80px, rgba(255,255,255,0.02) 81px);
+}
+.dev-content {
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+}
+.dev-header-compact {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end;
+  margin-bottom: 3.5rem;
+}
+.dev-header-compact .section-label { margin-bottom: 0.5rem; }
+.dev-big-title {
+  font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 900;
+  letter-spacing: -0.04em; line-height: 1.05;
+}
+.dev-header-compact .section-sub { max-width: 100%; }
+.dev-grid-full {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+}
+.dev-card-full {
+  border-radius: var(--radius); padding: 2rem 2rem 1.8rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  transition: background 0.4s, border-color 0.4s, transform 0.5s;
+  position: relative; overflow: hidden;
+  transform-style: preserve-3d;
+}
+.dev-card-full::before {
+  content: ''; position: absolute; top: -0.5px; left: 12%; width: 76%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.dev-card-full:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(14,165,233,0.2);
+  transform: translateY(-3px);
+}
+.dev-card-full .dev-status { margin-bottom: 0.8rem; }
+.dev-card-full h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+.dev-meta { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+.dev-tag {
+  font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 0.15rem 0.6rem; border-radius: 4px;
+  background: rgba(255,255,255,0.04); color: var(--text-tertiary);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.dev-tag.minecraft { color: #34d399; border-color: rgba(52,211,153,0.25); background: rgba(5,150,105,0.12); }
+.dev-tag.discord { color: #818cf8; border-color: rgba(129,140,248,0.25); background: rgba(99,102,241,0.12); }
+.dev-tag.ambos { color: var(--blue); border-color: rgba(14,165,233,0.2); background: var(--blue-dim); }
+.dev-date { font-size: 0.75rem; color: var(--text-tertiary); }
+.dev-status {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--blue); background: var(--blue-dim);
+  padding: 0.2rem 0.65rem; border-radius: 100px;
+}
+.dev-status::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--blue); display: inline-block;
+}
+.dev-card-shine {
+  position: absolute; top: -50%; right: -50%; width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 70%);
+  transition: opacity 0.6s; opacity: 0; pointer-events: none;
+}
+.dev-card-full:hover .dev-card-shine { opacity: 1; }
+
+/* ─── ROADMAP — HORIZONTAL TIMELINE ─── */
+.dev-roadmap {
+  padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  scroll-margin-top: 80px;
+}
+.dev-roadmap-header {
+  padding: 7rem 2rem 3rem; max-width: 1200px; margin: 0 auto; width: 100%;
+  position: relative;
+}
+.dev-roadmap-header .dev-big-title { margin-bottom: 0.75rem; }
+.roadmap-pin-wrap {
+  position: relative; width: 100%;
+  flex-shrink: 0; overflow: hidden;
+}
+.roadmap-viewport {
+  overflow: hidden; width: 100%; height: 280px;
+}
+.roadmap-track {
+  display: flex; align-items: flex-start;
+  height: 100%;
+  padding: 48px 10vw 0;
+  gap: 200px;
+  position: relative;
+  will-change: transform;
+}
+/* ─── TIMELINE LINE ─── */
+.roadmap-line {
+  position: absolute;
+  left: 0; right: 0;
+  top: 235px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(6,182,212,0.18) 5%, rgba(6,182,212,0.18) 95%, transparent);
+  pointer-events: none; z-index: 0;
+}
+.roadmap-line::after {
+  content: ''; position: absolute; inset: -4px;
+  filter: blur(6px);
+  background: inherit;
+  opacity: 0.3;
+}
+/* ─── SINGLE STOP ─── */
+.roadmap-stop {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 28px;
+  flex-shrink: 0; position: relative; z-index: 1;
+}
+.roadmap-stop .dev-card-full {
+  width: 400px; flex-shrink: 0;
+}
+.roadmap-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid rgba(6,182,212,0.3);
+  background: var(--bg-secondary);
+  flex-shrink: 0; position: relative; z-index: 2;
+  transition: border-color 0.5s, box-shadow 0.5s, background 0.5s;
+}
+.roadmap-dot.active {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(6,182,212,0.08), 0 0 20px rgba(6,182,212,0.1);
+}
+/* ─── PROGRESS BAR ─── */
+.roadmap-progress {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: rgba(255,255,255,0.04); z-index: 10;
+}
+.roadmap-progress-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+}
+/* ─── ROADMAP MOBILE (native horizontal swipe) ─── */
+@media (max-width: 820px) {
+  .dev-roadmap { padding: 0; }
+  .dev-roadmap-header { padding: 5rem 1.5rem 2rem; }
+  .roadmap-pin-wrap { height: auto; overflow: visible; }
+  .roadmap-viewport {
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+  .roadmap-track {
+    gap: 80px; padding: 28px 5vw 20px;
+    align-items: flex-start;
+  }
+  .roadmap-stop .dev-card-full { width: 280px; }
+  .roadmap-line { top: 200px; bottom: auto; }
+  .roadmap-line::after { display: none; }
+  .roadmap-dot { width: 14px; height: 14px; }
+  .roadmap-progress { display: none; }
+  .roadmap-viewport::-webkit-scrollbar { height: 4px; }
+  .roadmap-viewport::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 2px; }
+  .roadmap-viewport::-webkit-scrollbar-thumb { background: rgba(6,182,212,0.3); border-radius: 2px; }
+}
+
+/* ─── DISCORD SHOWCASE ─── */
+.showcase {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  margin-top: 3rem;
+}
+.showcase-visual {
+  aspect-ratio: 4/3; border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(14,165,233,0.08), rgba(14,165,233,0.02));
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.showcase-visual::before {
+  content: ''; position: absolute; top: -0.5px; left: 10%; width: 80%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.showcase-visual-inner {
+  position: relative; z-index: 1; text-align: center;
+}
+.showcase-visual-inner svg { width: 64px; height: 64px; opacity: 0.3; }
+.showcase-glow {
+  position: absolute; width: 240px; height: 240px;
+  background: radial-gradient(circle, var(--blue-glow), transparent 70%);
+  top: 30%; left: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.showcase-deco-ring {
+  position: absolute; width: 160px; height: 160px;
+  border: 1px solid rgba(14,165,233,0.08); border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.showcase-deco-ring-2 {
+  position: absolute; width: 220px; height: 220px;
+  border: 1px dashed rgba(14,165,233,0.05); border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.showcase-deco-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(14,165,233,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.showcase h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.showcase p { color: var(--text-secondary); line-height: 1.8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.showcase-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.showcase-tags span {
+  background: var(--blue-dim); color: var(--blue); padding: 0.25rem 0.85rem;
+  border-radius: 100px; font-size: 0.7rem; font-weight: 500;
+}
+
+/* ─── DISCORD WIDGET ─── */
+.discord-widget {
+  margin-top: 2.5rem; padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 1rem;
+  transform-style: preserve-3d;
+}
+.discord-widget-header {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.discord-widget-status {
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.discord-widget-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #22c55e; display: inline-block;
+  animation: discordPulse 2s ease-in-out infinite;
+}
+@keyframes discordPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+}
+.discord-widget-online {
+  font-size: 1rem; font-weight: 700; color: var(--text);
+  font-family: var(--font-mono);
+}
+.discord-widget-label {
+  font-size: 0.75rem; color: var(--text-secondary);
+}
+.discord-widget-join {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: #5865f2; color: #fff !important;
+  padding: 0.4rem 0.9rem; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 700;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+  white-space: nowrap;
+}
+.discord-widget-join:hover { background: #4752c4; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(88,101,242,0.3); }
+.discord-widget-members {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 36px;
+  align-items: center;
+}
+.discord-widget-loading {
+  font-size: 0.75rem; color: var(--text-tertiary); font-style: italic;
+}
+.discord-widget-error {
+  font-size: 0.75rem; color: var(--text-tertiary);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.discord-member {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: rgba(255,255,255,0.04);
+  padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+  border-radius: 100px; font-size: 0.72rem; color: var(--text-secondary);
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.25s;
+}
+.discord-member:hover { background: rgba(255,255,255,0.07); }
+.discord-member-avatar {
+  width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+  flex-shrink: 0;
+}
+.discord-member-status {
+  width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0;
+}
+.discord-member-status.online { background: #22c55e; }
+.discord-member-status.idle { background: #eab308; }
+.discord-member-status.dnd { background: #ef4444; }
+.discord-member-status.offline { background: rgba(255,255,255,0.15); }
+
+/* ─── CÓMO TRABAJAMOS — MAPA DE RUTA ─── */
+.route-section {
+  background: var(--bg-primary);
+  position: relative; overflow: hidden;
+}
+.route-section .section-wrap { position: relative; z-index: 1; }
+
+/* ─── SVG PATH OVERLAY ─── */
+.route-svg-wrap {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+.route-svg-wrap svg { width: 100%; height: 100%; }
+.route-path {
+  fill: none; stroke: url(#routeGrad); stroke-width: 2.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.route-path-glow {
+  fill: none; stroke: rgba(6,182,212,0.06); stroke-width: 8;
+  stroke-linecap: round; stroke-linejoin: round;
+  filter: blur(3px);
+}
+
+/* ─── STOPS CONTAINER ─── */
+.route-stops {
+  position: relative; z-index: 1;
+  margin-top: 4rem; min-height: 2800px;
+}
+
+/* ─── SINGLE STOP (absolutely positioned) ─── */
+.route-stop {
+  position: absolute; width: 100%;
+  display: flex; align-items: center; gap: 2rem;
+  opacity: 0.25; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.route-stop.visible { opacity: 1; transform: translateY(0); }
+
+/* Zigzag: even stops → content left, node right; odd → node left, content right */
+.route-stop[data-side="left"] { flex-direction: row; }
+.route-stop[data-side="right"] { flex-direction: row-reverse; }
+
+/* ─── NODE ─── */
+.route-node {
+  width: 76px; height: 76px; flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 1.3rem; font-weight: 700;
+  background: var(--bg-primary);
+  border: 2px solid rgba(255,255,255,0.06);
+  color: var(--text-tertiary);
+  position: relative; z-index: 2;
+  transition: border-color 0.5s, color 0.5s, box-shadow 0.5s, transform 0.5s;
+}
+.route-stop.visible .route-node {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 0 4px var(--bg-primary), 0 0 0 6px rgba(6,182,212,0.1), 0 0 24px rgba(6,182,212,0.06);
+  transform: scale(1.05);
+}
+
+/* ─── CARD ─── */
+.route-card {
+  flex: 0 1 460px; padding: 1.8rem 2rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  transition: border-color 0.5s, box-shadow 0.5s;
+}
+.route-card::before {
+  content: ''; position: absolute; top: -0.5px; left: 12%; width: 76%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.route-stop.visible .route-card {
+  border-color: rgba(6,182,212,0.1);
+  box-shadow: 0 0 0 1px rgba(6,182,212,0.04), 0 8px 32px rgba(6,182,212,0.02);
+}
+.route-card-label {
+  font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600;
+  color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase;
+  display: inline-block; margin-bottom: 0.35rem;
+}
+.route-card h3 {
+  font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.route-card p {
+  color: var(--text-secondary); font-size: 0.82rem; line-height: 1.7;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 820px) {
+  .route-stops { min-height: auto; }
+  .route-stop { position: relative; flex-direction: column !important; gap: 1.25rem; opacity: 1; transform: none; padding: 1.5rem 0; }
+  .route-stop[data-side="left"],
+  .route-stop[data-side="right"] { flex-direction: column !important; }
+  .route-node { width: 60px; height: 60px; font-size: 1.1rem; }
+  .route-card { flex: none; width: 100%; }
+  .route-svg-wrap { display: none; }
+}
+
+/* ─── PROYECTOS — 3D CAROUSEL ─── */
+.proyectos-section {
+  background: var(--bg-primary);
+  padding: 6rem 0;
+  overflow: hidden;
+}
+.proyectos-intro {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem 3.5rem;
+  text-align: center;
+}
+.proyectos-intro .section-label {
+  color: var(--blue); font-weight: 700; letter-spacing: 0.1em;
+  font-size: 0.65rem; text-transform: uppercase; display: block; margin-bottom: 0.5rem;
+}
+.proyectos-intro .section-title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+}
+.proyectos-intro .section-sub {
+  color: var(--text-secondary); font-size: 0.9rem; margin: 0.5rem auto 0;
+  text-align: center;
+}
+.proyectos-viewport {
+  position: relative;
+  height: 540px;
+  max-width: 1100px;
+  margin: 0 auto;
+  perspective: 1000px;
+  perspective-origin: 50% 40%;
+}
+.proyecto-slide {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 320px;
+  transform: translate(-50%, -50%) scale(0.78) rotateY(35deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.65s cubic-bezier(0.22,1,0.36,1),
+              opacity 0.65s cubic-bezier(0.22,1,0.36,1),
+              filter 0.65s ease;
+  filter: blur(3px);
+}
+.proyecto-slide.prev {
+  transform: translate(calc(-50% - 340px), -50%) scale(0.78) rotateY(25deg);
+  opacity: 0.5;
+  z-index: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: blur(1.5px);
+}
+.proyecto-slide.active {
+  transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+  opacity: 1;
+  z-index: 3;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: blur(0);
+}
+.proyecto-slide.next {
+  transform: translate(calc(-50% + 340px), -50%) scale(0.78) rotateY(-25deg);
+  opacity: 0.5;
+  z-index: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: blur(1.5px);
+}
+.proyecto-slide.hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* ─── POSTER CARD (FULL-BLEED) ─── */
+.proyecto-card {
+  width: 320px; height: 460px;
+  border-radius: 18px;
+  position: relative; overflow: hidden;
+  transition: transform 0.5s;
+}
+.proyecto-slide.active .proyecto-card:hover {
+  transform: translateY(-6px);
+}
+/* Full-bleed background image fills entire card */
+.proyecto-card-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: 60% center;
+  background-repeat: no-repeat;
+  transform: scale(1.18);
+  transition: transform 0.4s;
+}
+.proyecto-slide.active .proyecto-card:hover .proyecto-card-bg {
+  transform: scale(1.22);
+}
+/* Gradient scrim at bottom for text readability */
+.proyecto-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none; z-index: 1;
+}
+.proyecto-card-meta {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0 1.5rem 1.5rem; z-index: 2;
+}
+.proyecto-card-tag {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 0.25rem 0.7rem; border-radius: 100px;
+  margin-bottom: 0.35rem;
+}
+.proyecto-card-tag.minecraft {
+  color: #22d3ee; background: rgba(6,182,212,0.15);
+  border: 1px solid rgba(6,182,212,0.2);
+}
+.proyecto-card-tag.discord {
+  color: #818cf8; background: rgba(99,102,241,0.15);
+  border: 1px solid rgba(99,102,241,0.2);
+}
+.proyecto-card-year {
+  font-size: 0.6rem; color: rgba(255,255,255,0.4);
+  font-family: var(--font-mono); vertical-align: middle; margin-left: 0.3rem;
+}
+.proyecto-card-name {
+  font-size: 1.15rem; font-weight: 800; color: #fff;
+  letter-spacing: -0.02em; line-height: 1.2; margin-top: 0.15rem;
+}
+.proyecto-card-badge {
+  position: absolute; top: 1rem; right: 1rem; z-index: 2;
+  font-size: 0.5rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 0.2rem 0.55rem; border-radius: 100px;
+}
+.proyecto-card-badge.live {
+  color: #5bde7a; background: rgba(91,222,122,0.12);
+  border: 1px solid rgba(91,222,122,0.2);
+}
+.proyecto-card-badge.dev {
+  color: var(--blue); background: var(--blue-dim);
+  border: 1px solid rgba(14,165,233,0.15);
+}
+
+/* ─── ARROWS ─── */
+.proyectos-arrows {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; margin-top: 1.5rem;
+}
+.proy-arrow {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--bg-card);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s, transform 0.3s, border-color 0.3s;
+  font-size: 1.2rem; line-height: 1; user-select: none;
+  position: relative;
+}
+.proy-arrow::before {
+  content: ''; position: absolute; top: -0.5px; left: 10%; width: 80%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.proy-arrow:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(14,165,233,0.2);
+  transform: scale(1.08);
+}
+.proy-arrow:active { transform: scale(0.95); }
+.proy-arrow svg { width: 18px; height: 18px; }
+
+/* ─── DOTS ─── */
+.proyectos-nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.65rem; margin-top: 0.8rem;
+}
+.proy-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  cursor: pointer; border: none; padding: 0;
+  transition: background 0.4s, transform 0.3s;
+}
+.proy-dot.active { background: var(--cyan); transform: scale(1.5); }
+.proy-dot:hover { background: rgba(255,255,255,0.25); }
+
+@media (max-width: 900px) {
+  .proyecto-slide,
+  .proyecto-card { width: 260px; }
+  .proyecto-slide.prev { transform: translate(calc(-50% - 260px), -50%) scale(0.78) rotateY(25deg); }
+  .proyecto-slide.next { transform: translate(calc(-50% + 260px), -50%) scale(0.78) rotateY(-25deg); }
+  .proyecto-slide.hidden { transform: translate(-50%, -50%) scale(0.6); }
+  .proyectos-viewport { height: 480px; }
+  .proyecto-card { height: 400px; }
+  .proyecto-card-meta { padding: 0 1.25rem 1.25rem; }
+  .proyecto-card-name { font-size: 1.05rem; }
+}
+@media (max-width: 640px) {
+  .proyecto-slide,
+  .proyecto-card { width: 220px; }
+  .proyecto-slide.prev { transform: translate(calc(-50% - 210px), -50%) scale(0.78) rotateY(25deg); }
+  .proyecto-slide.next { transform: translate(calc(-50% + 210px), -50%) scale(0.78) rotateY(-25deg); }
+  .proyecto-slide.hidden { transform: translate(-50%, -50%) scale(0.6); }
+  .proyectos-viewport { height: 400px; }
+  .proyecto-card { height: 360px; }
+  .proyecto-card-meta { padding: 0 1rem 1rem; }
+  .proyecto-card-name { font-size: 0.95rem; }
+  .proyecto-card-tag { font-size: 0.5rem; padding: 0.2rem 0.55rem; }
+}
+
+/* ─── LORE PANEL ─── */
+.proyecto-lore {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.7s cubic-bezier(0.22,1,0.36,1),
+              opacity 0.5s ease;
+  opacity: 0; background: var(--bg-tertiary);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+.proyecto-lore.open {
+  max-height: 800px; opacity: 1;
+}
+.proyecto-lore-inner {
+  max-width: 800px; margin: 0 auto; padding: 3rem 2rem;
+}
+.proyecto-lore-badge {
+  display: inline-block; font-size: 0.55rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem; border-radius: 100px; margin-bottom: 0.75rem;
+}
+.proyecto-lore-badge.live {
+  color: #5bde7a; background: rgba(91,222,122,0.1);
+  border: 1px solid rgba(91,222,122,0.2);
+}
+.proyecto-lore-badge.dev {
+  color: var(--blue); background: var(--blue-dim);
+  border: 1px solid rgba(14,165,233,0.15);
+}
+.proyecto-lore-inner h3 {
+  font-size: 1.6rem; font-weight: 800;
+  letter-spacing: -0.03em; margin-bottom: 0.25rem;
+}
+.proyecto-lore-meta {
+  font-size: 0.7rem; color: var(--text-tertiary);
+  font-family: var(--font-mono); margin-bottom: 1.5rem;
+}
+.proyecto-lore-text {
+  font-size: 0.9rem; line-height: 1.8; color: var(--text-secondary);
+}
+.proyecto-lore-text p { margin-bottom: 1rem; }
+.proyecto-lore-close {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  margin-top: 1.5rem; font-size: 0.75rem; font-weight: 600;
+  color: var(--blue); cursor: pointer; border: none; background: none;
+  font-family: var(--font); padding: 0;
+  transition: gap 0.3s;
+}
+.proyecto-lore-close:hover { gap: 0.6rem; }
+@media (max-width: 640px) {
+  .proyecto-lore-inner { padding: 2rem 1.5rem; }
+  .proyecto-lore-inner h3 { font-size: 1.2rem; }
+  .proyecto-lore.open { max-height: 1000px; }
+}
+
+/* ─── TEAM — SPLIT LAYOUT ─── */
+.team-split {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem;
+}
+.team-visual {
+  position: relative; border-radius: var(--radius);
+  aspect-ratio: 1/1.1;
+  background: linear-gradient(145deg, rgba(14,165,233,0.07), rgba(14,165,233,0.015));
+  border: 1px solid var(--glass-border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.team-visual::before {
+  content: ''; position: absolute; top: -0.5px; left: 10%; width: 80%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  border-radius: 50%;
+}
+.team-visual-glow {
+  position: absolute; width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(14,165,233,0.08), transparent 70%);
+  top: 20%; left: 50%; transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.team-visual-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(14,165,233,0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.team-visual-texture {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: url('assets/images/fondo-discreto.png');
+  background-size: cover; background-position: center; opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+.team-values {
+  position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.2rem; padding: 2rem;
+}
+.team-value-item {
+  text-align: center;
+}
+.team-value-num {
+  font-size: 2.5rem; font-weight: 900; color: var(--blue); line-height: 1;
+  font-family: var(--font-mono);
+}
+.team-value-label {
+  font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.3rem;
+}
+.team-cards-stack {
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.team-card {
+  border-radius: var(--radius); padding: 1.8rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  transition: background 0.4s, border-color 0.4s, transform 0.4s;
+  position: relative;
+}
+.team-card::before {
+  content: ''; position: absolute; top: -0.5px; left: 12%; width: 76%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.team-card.featured { border-color: rgba(14,165,233,0.12); }
+.team-card:hover { background: var(--bg-card-hover); border-color: rgba(14,165,233,0.15); transform: translateY(-2px); }
+.team-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 700; color: var(--cyan);
+  margin-bottom: 0.8rem; position: relative;
+  border: 1px solid rgba(14,165,233,0.15);
+}
+.team-avatar-badge {
+  position: absolute; bottom: -2px; right: -2px;
+  background: var(--blue); color: #fff; font-size: 0.45rem; font-weight: 700;
+  padding: 0.1rem 0.4rem; border-radius: 4px; text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.team-card h4 { font-size: 1rem; font-weight: 700; }
+.team-role { color: var(--blue); font-size: 0.7rem; font-weight: 600; margin: 0.15rem 0 0.4rem; }
+.team-desc { color: var(--text-secondary); font-size: 0.78rem; line-height: 1.65; }
+
+/* ─── TESTIMONIALS — MARQUEE CARRUSEL ─── */
+.testimonials-marquee { margin-top: 3rem; overflow: hidden; cursor: grab; user-select: none; position: relative; }
+.testimonials-marquee:active { cursor: grabbing; }
+.testimonials-marquee .marquee-track { display: flex; gap: 1.5rem; width: max-content; will-change: transform; pointer-events: none; }
+.testimonials-marquee .marquee-track .testimonial-card { pointer-events: auto; }
+
+/* ─── CARD GLOBAL ─── */
+.testimonial-card {
+  width: 400px; flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  transition: background 0.4s, border-color 0.4s;
+  position: relative;
+}
+.testimonial-card::before {
+  content: ''; position: absolute; top: -0.5px; left: 12%; width: 76%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.testimonial-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(14,165,233,0.12);
+}
+.testimonial-card-inner {
+  padding: 1.8rem; position: relative;
+}
+.testimonial-card .testimonial-stars {
+  color: var(--blue); font-size: 0.8rem; margin-bottom: 0.6rem; letter-spacing: 0.1em;
+}
+.testimonial-quote-icon-sm {
+  position: absolute; bottom: 5.5rem; right: 1.5rem;
+  font-size: 3.5rem; line-height: 1; color: rgba(14,165,233,0.04);
+  font-family: Georgia, serif; font-weight: 900; pointer-events: none;
+}
+.testimonial-card blockquote {
+  color: var(--text); font-size: 0.85rem; line-height: 1.7; margin-bottom: 1rem;
+}
+.testimonial-card .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-card .testimonial-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; color: var(--cyan); flex-shrink: 0;
+  border: 1px solid rgba(14,165,233,0.12);
+}
+.testimonial-card .testimonial-name { font-size: 0.8rem; font-weight: 600; }
+.testimonial-card .testimonial-handle { color: var(--text-tertiary); font-size: 0.7rem; }
+
+/* ─── FAQ ─── */
+.faq-list { max-width: 680px; margin: 3rem auto 0; }
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.06); padding: 1.3rem 0;
+  cursor: pointer; transition: border-color 0.3s;
+}
+.faq-item:hover { border-color: rgba(14,165,233,0.15); }
+.faq-question {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 600; font-size: 0.95rem; transition: color 0.3s;
+  gap: 1rem;
+}
+.faq-question:hover { color: var(--blue); }
+.faq-toggle {
+  font-size: 1.2rem; color: var(--blue); transition: transform 0.4s;
+  flex-shrink: 0; font-weight: 300; line-height: 1;
+}
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.3s;
+  color: var(--text-secondary); font-size: 0.85rem; line-height: 1.7; opacity: 0;
+}
+.faq-item.open .faq-answer { max-height: 280px; padding-top: 1rem; opacity: 1; }
+
+/* ─── CTA ─── */
+.cta-section {
+  background: linear-gradient(170deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  text-align: center; padding: 6rem 2rem;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.cta-section h2 { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 0.8rem; }
+.cta-section p { color: var(--text-secondary); margin-bottom: 2rem; max-width: 440px; margin-left: auto; margin-right: auto; font-size: 0.95rem; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bg-primary); padding: 4rem 2rem 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; max-width: 1200px; margin: 0 auto;
+}
+.footer-brand .nav-logo { font-size: 1.4rem; margin-bottom: 0.6rem; display: block; }
+.footer-brand p { color: var(--text-tertiary); font-size: 0.8rem; line-height: 1.7; max-width: 300px; }
+.footer-col h5 { font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 1.2rem; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.55rem; }
+.footer-col a { color: var(--text-secondary); font-size: 0.82rem; transition: color 0.3s; }
+.footer-col a:hover { color: var(--text); }
+.footer-bottom { max-width: 1200px; margin: 3rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { color: var(--text-tertiary); font-size: 0.75rem; }
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(35px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .team-split { grid-template-columns: 1fr; }
+  .team-visual { aspect-ratio: 16/7; }
+  .team-values { flex-direction: row; justify-content: center; }
+  .dev-header-compact { grid-template-columns: 1fr; gap: 1rem; }
+  .dev-grid-full { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-marquee { margin-top: 2rem; }
+}
+@media (max-width: 820px) {
+  .nav-links {
+    position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+    background: #0f172a; backdrop-filter: blur(28px);
+    flex-direction: column; padding: 5rem 2rem 2rem; transition: right 0.45s cubic-bezier(0.22,1,0.36,1);
+    gap: 1.5rem; align-items: flex-start; border-left: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav-links.open { right: 0; }
+  .nav-toggle { display: flex; }
+  .services-grid { grid-template-columns: 1fr; }
+  .showcase { grid-template-columns: 1fr; gap: 2.5rem; }
+  .showcase:has(.showcase-visual) .showcase-visual { order: -1; }
+  .section-wrap { padding: 5rem 1.5rem; }
+  .dev-section-full { padding: 5rem 1.5rem; }
+  .dev-grid-full { grid-template-columns: 1fr; }
+  .testimonials-marquee { margin-top: 1.5rem; }
+  .testimonials-marquee .testimonial-card { width: 300px; }
+}
+@media (max-width: 640px) {
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .servers-single { max-width: 100%; }
+  .team-values { flex-direction: column; }
+  .testimonials-marquee { margin-top: 1.5rem; }
+  .testimonials-marquee .testimonial-card { width: 260px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .section-wrap { padding: 4rem 1.2rem; }
+  .dev-section-full { padding: 4rem 1.2rem; }
+  .dev-header-compact { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   PREMIUM ENHANCEMENTS — Animations & Effects
+   ═══════════════════════════════════════════ */
+
+/* ─── Keyframes ─── */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.02); }
+}
+@keyframes floatSlow2 {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(8px) scale(0.98); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.4; filter: blur(80px); }
+  50% { opacity: 0.8; filter: blur(100px); }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(14,165,233,0.08); }
+  50% { border-color: rgba(14,165,233,0.22); }
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(300%) skewX(-15deg); }
+}
+
+/* ─── Gradient Glow Text ─── */
+.section-title,
+.dev-big-title,
+.cta-section h2 {
+  background: linear-gradient(135deg, #fff 30%, var(--blue) 70%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+/* ─── Animated section blobs ─── */
+.section-deco-blob {
+  animation: glowPulse 8s ease-in-out infinite;
+}
+.section-deco-blob:nth-child(2) {
+  animation-delay: -4s;
+}
+
+/* ─── Floating stats on hero ─── */
+.hero-stat {
+  transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), border-color 0.4s, box-shadow 0.5s;
+}
+.hero-stat:hover {
+  transform: translateY(-6px);
+  border-color: rgba(6,182,212,0.35);
+  box-shadow: 0 16px 48px rgba(6,182,212,0.12);
+}
+.hero-stat:nth-child(1) { animation: floatSlow 6s ease-in-out infinite; }
+.hero-stat:nth-child(2) { animation: floatSlow2 7s ease-in-out infinite; }
+.hero-stat:nth-child(3) { animation: floatSlow 8s ease-in-out infinite; animation-delay: -2s; }
+
+/* ─── Service Cards — animated border glow ─── */
+.service-card {
+  transition: background 0.4s, border-color 0.4s, transform 0.5s, box-shadow 0.5s;
+}
+.service-card:hover {
+  border-color: rgba(14,165,233,0.3);
+  box-shadow: 0 0 40px rgba(14,165,233,0.06), inset 0 1px 0 rgba(14,165,233,0.1);
+  transform: translateY(-5px);
+}
+.service-num {
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; display: inline-block;
+}
+
+/* ─── Dev cards — enhanced hover ─── */
+.dev-card-full {
+  transition: background 0.4s, border-color 0.4s, transform 0.5s, box-shadow 0.5s;
+}
+.dev-card-full:hover {
+  border-color: rgba(14,165,233,0.3);
+  box-shadow: 0 0 40px rgba(14,165,233,0.06), inset 0 1px 0 rgba(14,165,233,0.1);
+  transform: translateY(-5px);
+}
+
+/* ─── Showcase image premium frame ─── */
+.showcase img {
+  transition: transform 0.7s cubic-bezier(0.22,1,0.36,1), box-shadow 0.7s;
+}
+.showcase img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 24px 64px rgba(14,165,233,0.12);
+}
+
+/* ─── Marquee shimmer overlay ─── */
+.marquee-section { position: relative; }
+.marquee-section::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(6,182,212,0.04) 50%, transparent 100%);
+  animation: shimmer 8s ease-in-out infinite;
+}
+
+/* ─── FAQ items — enhanced ─── */
+.faq-item {
+  transition: border-color 0.3s, padding 0.3s;
+}
+.faq-item.open {
+  border-color: rgba(14,165,233,0.2);
+}
+.faq-question {
+  transition: color 0.3s, padding 0.3s;
+}
+
+/* ─── CTA — animated gradient overlay ─── */
+.cta-section {
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(6,182,212,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(14,165,233,0.04) 0%, transparent 60%);
+  animation: glowPulse 10s ease-in-out infinite;
+  pointer-events: none;
+}
+.cta-glow {
+  position: absolute; width: 400px; height: 400px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+}
+
+/* ─── Footer enhanced ─── */
+footer { position: relative; }
+footer::before {
+  content: ''; position: absolute; top: 0; left: 10%; width: 80%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(6,182,212,0.15), transparent);
+}
+
+/* ─── Team card enhanced ─── */
+.team-card.featured {
+  border-color: rgba(14,165,233,0.15);
+  background: linear-gradient(145deg, rgba(14,165,233,0.04), var(--bg-card));
+}
+.team-card.featured:hover {
+  border-color: rgba(14,165,233,0.3);
+  box-shadow: 0 0 40px rgba(14,165,233,0.06);
+}
+
+/* ─── Nav active indicator ─── */
+.nav-links a.active-link {
+  color: #fff;
+}
+.nav-links a.active-link::after {
+  width: 100%;
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+/* ─── Carousel arrows hover glow ─── */
+.proy-arrow:hover {
+  border-color: rgba(14,165,233,0.35);
+  box-shadow: 0 0 24px rgba(6,182,212,0.12);
+}
+
+/* ─── Dot navigation glow ─── */
+.proy-dot.active {
+  box-shadow: 0 0 10px rgba(6,182,212,0.4);
+}
+.proy-dot:not(.active):hover {
+  box-shadow: 0 0 8px rgba(6,182,212,0.2);
+}
+
+/* ─── Enhanced hero badge ─── */
+.hero-badge {
+  backdrop-filter: blur(12px);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.hero-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(255,255,255,0.08);
+}
+
+/* ─── Smooth reveal with scale pop ─── */
+.reveal {
+  transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1),
+              transform 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible {
+  transform: translateY(0);
+}
+
+/* ─── Carousel card active glow ring ─── */
+.proyecto-slide.active .proyecto-card {
+  box-shadow: 0 0 0 1px rgba(14,165,233,0.08), 0 12px 48px rgba(0,0,0,0.2);
+}
+.proyecto-slide.active .proyecto-card:hover {
+  box-shadow: 0 0 0 1px rgba(14,165,233,0.15), 0 20px 64px rgba(0,0,0,0.25);
+}
+
+/* ─── SERVICES — PINNED SCROLL ─── */
+.services-pin-section { padding-bottom: 0; }
+.services-pin-wrap { position: relative; }
+.services-pin-target {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; pointer-events: none;
+}
+.services-pin-view {
+  position: relative; z-index: 2;
+  width: min(960px, 92vw); margin: 0 auto;
+  padding: 4rem 4.5rem;
+  border-radius: 20px; overflow: hidden;
+  background: rgba(15,23,42,0.55);
+  backdrop-filter: blur(32px) saturate(1.35);
+  -webkit-backdrop-filter: blur(32px) saturate(1.35);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex; flex-direction: column; gap: 1.5rem;
+  position: relative;
+  opacity: 0; transform: translateY(40px) scale(0.95);
+  min-height: 520px;
+}
+.services-pin-view::before {
+  content: ''; position: absolute; top: -0.5px; left: 8%; width: 84%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  border-radius: 50%; pointer-events: none;
+}
+.services-pin-bg {
+  position: absolute; inset: 0; border-radius: 20px;
+  background: radial-gradient(ellipse at 25% 40%, rgba(6,182,212,0.07) 0%, transparent 55%),
+              radial-gradient(ellipse at 75% 55%, rgba(14,165,233,0.06) 0%, transparent 55%);
+  pointer-events: none;
+}
+.services-pin-step {
+  position: absolute; inset: 0; z-index: 0;
+  padding: 4.5rem 4.5rem 2.5rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 0.75rem;
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.services-pin-step.active { opacity: 1; visibility: visible; z-index: 1; pointer-events: auto; }
+.service-pin-num {
+  font-family: var(--font-mono); font-size: 5.5rem; font-weight: 700;
+  line-height: 1; margin-bottom: 0.15rem;
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.service-pin-title { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.service-pin-desc { color: var(--text-secondary); font-size: 1.1rem; line-height: 1.85; max-width: 680px; }
+.service-pin-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+.service-pin-tags span {
+  background: rgba(14,165,233,0.08); color: var(--blue);
+  padding: 0.3rem 0.9rem; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+}
+.services-pin-progress {
+  display: flex; align-items: center; gap: 1.25rem; margin-top: 0.75rem;
+}
+.services-pin-progress-bar {
+  flex: 1; height: 3px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+}
+.services-pin-progress-fill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--blue));
+  border-radius: 3px;
+}
+.services-pin-dots { display: flex; gap: 0.6rem; }
+.services-pin-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.12);
+  transition: background 0.3s, transform 0.3s;
+}
+.services-pin-dot.active { background: var(--cyan); transform: scale(1.5); }
+
+/* Decorative icon inside each service step */
+.service-pin-deco {
+  position: absolute; bottom: 1.5rem; right: 2rem; width: 120px; height: 120px;
+  opacity: 0.04; pointer-events: none; z-index: 0;
+}
+.service-pin-deco svg { width: 100%; height: 100%; }
+
+/* Mobile fallback — show original grid, hide pinned */
+.services-grid-mobile { display: none; }
+@media (max-width: 820px) {
+  .services-pin-target,
+  .services-pin-view,
+  .services-spacer { display: none !important; }
+  .services-grid-mobile {
+    display: grid !important;
+    grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .services-pin-section .section-wrap { padding-bottom: 5rem; }
+}
+
+/* ─── POLISH & DETAILS ─── */
+html { scroll-padding-top: 5rem; }
+section[id] { scroll-margin-top: 5rem; }
+::selection { background: rgba(6,182,212,0.25); color: #fff; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* Slight hero badge shimmer */
+.hero-badge {
+  position: relative; overflow: hidden;
+}
+.hero-badge::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transform: skewX(-20deg);
+  animation: badgeShimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes badgeShimmer {
+  0%, 100% { left: -100%; }
+  50% { left: 150%; }
+}
+
+/* FAQ open indicator color */
+.faq-toggle { color: var(--text-secondary); transition: transform 0.4s, color 0.3s; }
+.faq-item:hover .faq-toggle { color: var(--cyan); }
+
+/* Ensure showcase image always fills with good aspect ratio */
+.showcase img {
+  width: 80%; border-radius: var(--radius); object-fit: cover;
+  display: block; justify-self: center;
+}
+</style>
+</head>
+<body>
+
+<nav>
+      <a href="#" class="nav-logo" style="display:flex;align-items:center;gap:8px;"><img src="assets/images/logo-empresa.jpg" alt="Krynox" style="width:28px;height:28px;border-radius:6px;object-fit:cover;">KRYNOX<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Cómo trabajamos</a></li>
+    <li><a href="#desarrollo">En Desarrollo</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#discord">Discord</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://discord.gg/Dc9memRfVf" target="_blank" class="nav-cta">Discord</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-parallax-bg" id="heroParallaxBg">
+    <div class="hero-blob" style="width:700px;height:700px;background:radial-gradient(circle,rgba(6,182,212,0.06),transparent 70%);top:8%;left:-12%;"></div>
+    <div class="hero-blob" style="width:550px;height:550px;background:radial-gradient(circle,rgba(14,165,233,0.05),transparent 70%);bottom:5%;right:-8%;"></div>
+    <div class="hero-blob" style="width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,0.04),transparent 70%);top:55%;left:40%;"></div>
+  </div>
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-band"></div>
+  <div class="hero-parallax-mid" id="heroParallaxMid">
+    <div class="hero-ring" style="width:70px;height:70px;top:12%;right:15%;"></div>
+    <div class="hero-ring" style="width:45px;height:45px;top:52%;left:6%;"></div>
+    <div class="hero-ring" style="width:55px;height:55px;bottom:18%;right:22%;"></div>
+    <div class="hero-dot" style="top:22%;left:25%;"></div>
+    <div class="hero-dot" style="top:40%;right:35%;"></div>
+    <div class="hero-dot" style="bottom:30%;left:45%;"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-badge">Estudio de creación</span>
+    <h1>
+      <span class="line">Tu mundo.</span>
+      <span class="line">Tu comunidad.</span>
+      <span class="line accent">Tu marca.</span>
+    </h1>
+    <p>Creamos servidores de Minecraft y Discord hechos a medida, con la identidad y la experiencia que tu comunidad merece.</p>
+    <a href="https://discord.gg/Dc9memRfVf" target="_blank" class="btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.947 2.418-2.157 2.418z"/></svg>
+      Unirse al Discord
+    </a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+        <div class="hero-stat-num"><span class="counter" data-target="1">0</span></div>
+        <div class="hero-stat-label">Servidor lanzado</div>
+      </div>
+      <div class="hero-stat">
+        <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div class="hero-stat-num"><span class="counter" data-target="3">0</span></div>
+        <div class="hero-stat-label">En desarrollo</div>
+      </div>
+      <div class="hero-stat">
+        <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="var(--text)" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Dedicación</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span>Minecraft</span> <span>·</span> <span>Discord</span> <span>·</span>
+    <span>Branding</span> <span>·</span> <span>Desarrollo</span> <span>·</span>
+    <span>Comunidad</span> <span>·</span> <span>Diseño</span> <span>·</span>
+    <span>Experiencia</span> <span>·</span>
+    <span>Minecraft</span> <span>·</span> <span>Discord</span> <span>·</span>
+    <span>Branding</span> <span>·</span> <span>Desarrollo</span> <span>·</span>
+    <span>Comunidad</span> <span>·</span> <span>Diseño</span> <span>·</span>
+    <span>Experiencia</span> <span>·</span>
+  </div>
+</div>
+
+<section id="servicios" class="bg-section-alt services-pin-section">
+  <div class="section-wrap">
+    <div class="section-deco">
+      <div class="section-deco-blob" style="width:400px;height:400px;background:rgba(14,165,233,0.03);top:-10%;left:-5%;"></div>
+      <div class="section-deco-blob" style="width:300px;height:300px;background:rgba(14,165,233,0.02);bottom:-5%;right:-5%;"></div>
+    </div>
+    <div class="reveal">
+      <span class="section-label">Servicios</span>
+      <h2 class="section-title section-title-wide">Todo lo que necesitas para hacer realidad tu proyecto</h2>
+      <p class="section-sub">Cada servicio está pensado para que tengas una experiencia completa, sin tener que preocuparte por los detalles técnicos.</p>
+    </div>
+  </div>
+  <div class="services-pin-wrap" id="servicesPinWrap">
+    <div class="services-spacer" id="servicesSpacer" style="height:400vh;pointer-events:none;"></div>
+    <div class="services-pin-target" id="servicesPin">
+      <div class="services-grid-mobile">
+        <div class="service-card">
+          <div class="service-card-shine"></div>
+          <div class="service-card-inner">
+            <div class="service-num">01</div>
+            <h3>Servidores Minecraft</h3>
+            <p>Creamos el mundo que imaginas. Desde tu modo de juego favorito hasta un universo completamente nuevo, con la ambientación, las reglas y la experiencia que quieras ofrecer a tus jugadores.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-shine"></div>
+          <div class="service-card-inner">
+            <div class="service-num">02</div>
+            <h3>Servidores Discord</h3>
+            <p>Construimos el centro de operaciones de tu comunidad. Un espacio con la personalidad de tu marca, donde tus miembros puedan conectarse, compartir y sentirse parte de algo único.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-shine"></div>
+          <div class="service-card-inner">
+            <div class="service-num">03</div>
+            <h3>Branding</h3>
+            <p>Diseñamos la identidad visual de tu proyecto: colores, tipografía, logos y estilo gráfico. Todo lo que hace que tu servidor se vea y se sienta como un proyecto profesional desde el primer momento.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-shine"></div>
+          <div class="service-card-inner">
+            <div class="service-num">04</div>
+            <h3>Funcionalidades a medida</h3>
+            <p>Si tu proyecto necesita algo que no existe, lo inventamos. Sistemas únicos, mecánicas originales e integraciones especiales entre Minecraft y Discord para que tu servidor sea exactamente como lo soñaste.</p>
+          </div>
+        </div>
+      </div>
+      <div class="services-pin-view" id="servicesPinView">
+        <div class="services-pin-bg"></div>
+        <div class="services-pin-step" data-step="0">
+          <div class="service-pin-deco"><svg viewBox="0 0 80 80" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M28 8L8 28l20 20 8 8 20-20-8-8"/><path d="M28 8l-8 8M48 28l-8 8" opacity="0.5"/><rect x="36" y="38" width="20" height="20" rx="3" transform="rotate(45 46 48)" stroke="var(--blue)"/><path d="M56 36l10-10" stroke="var(--blue)"/></svg></div>
+          <div class="service-pin-num">01</div>
+          <h3 class="service-pin-title">Servidores Minecraft</h3>
+          <p class="service-pin-desc">Creamos el mundo que imaginas. Desde tu modo de juego favorito hasta un universo completamente nuevo, con la ambientación, las reglas y la experiencia que quieras ofrecer a tus jugadores.</p>
+          <div class="service-pin-tags"><span>Minecraft</span><span>Java</span><span>Bedrock</span><span>Plugins</span></div>
+        </div>
+        <div class="services-pin-step" data-step="1">
+          <div class="service-pin-deco"><svg viewBox="0 0 80 80" fill="none" stroke="var(--cyan)" stroke-width="1.5"><path d="M16 24h48v32H16z" rx="4"/><path d="M16 24l24 18 24-18"/><circle cx="34" cy="44" r="3" fill="var(--blue)" stroke="none" opacity="0.4"/><circle cx="46" cy="44" r="3" fill="var(--blue)" stroke="none" opacity="0.4"/></svg></div>
+          <div class="service-pin-num">02</div>
+          <h3 class="service-pin-title">Servidores Discord</h3>
+          <p class="service-pin-desc">Construimos el centro de operaciones de tu comunidad. Un espacio con la personalidad de tu marca, donde tus miembros puedan conectarse, compartir y sentirse parte de algo único.</p>
+          <div class="service-pin-tags"><span>Comunidad</span><span>Roles</span><span>Automatización</span><span>Branding</span></div>
+        </div>
+        <div class="services-pin-step" data-step="2">
+          <div class="service-pin-deco"><svg viewBox="0 0 80 80" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="40" cy="40" r="24"/><circle cx="40" cy="40" r="12"/><circle cx="40" cy="40" r="4" fill="var(--blue)" stroke="none" opacity="0.5"/><path d="M40 16v6M40 58v6M16 40h6M58 40h6" stroke="var(--blue)" opacity="0.4"/><path d="M24 24l6 6M50 50l6 6M50 24l-6 6M24 50l6-6" opacity="0.2"/></svg></div>
+          <div class="service-pin-num">03</div>
+          <h3 class="service-pin-title">Branding</h3>
+          <p class="service-pin-desc">Diseñamos la identidad visual de tu proyecto: colores, tipografía, logos y estilo gráfico. Todo lo que hace que tu servidor se vea y se sienta como un proyecto profesional desde el primer momento.</p>
+          <div class="service-pin-tags"><span>Logo</span><span>Paleta</span><span>Tipografía</span><span>Estilo</span></div>
+        </div>
+        <div class="services-pin-step" data-step="3">
+          <div class="service-pin-deco"><svg viewBox="0 0 80 80" fill="none" stroke="var(--cyan)" stroke-width="1.5"><circle cx="36" cy="28" r="8"/><circle cx="52" cy="52" r="8"/><circle cx="20" cy="52" r="8"/><path d="M36 36l-6 12M36 36l10 12M36 36l-10 8M36 36l16-2" opacity="0.5" stroke="var(--blue)"/></svg></div>
+          <div class="service-pin-num">04</div>
+          <h3 class="service-pin-title">Funcionalidades a medida</h3>
+          <p class="service-pin-desc">Si tu proyecto necesita algo que no existe, lo inventamos. Sistemas únicos, mecánicas originales e integraciones especiales entre Minecraft y Discord para que tu servidor sea exactamente como lo soñaste.</p>
+          <div class="service-pin-tags"><span>Sistemas</span><span>Mecánicas</span><span>Integración</span><span>Personalización</span></div>
+        </div>
+        <div class="services-pin-progress">
+          <div class="services-pin-progress-bar"><div class="services-pin-progress-fill" id="pinProgressFill"></div></div>
+          <div class="services-pin-dots">
+            <span class="services-pin-dot active" data-dot="0"></span>
+            <span class="services-pin-dot" data-dot="1"></span>
+            <span class="services-pin-dot" data-dot="2"></span>
+            <span class="services-pin-dot" data-dot="3"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CÓMO TRABAJAMOS — MAPA DE RUTA ─── -->
+<section id="proceso" class="route-section">
+  <div class="section-deco">
+    <div class="section-deco-blob" style="width:450px;height:450px;background:rgba(6,182,212,0.025);top:-10%;right:-5%;"></div>
+    <div class="section-deco-blob" style="width:350px;height:350px;background:rgba(14,165,233,0.015);bottom:-5%;left:-5%;"></div>
+  </div>
+  <div class="section-wrap">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-label">Proceso</span>
+      <h2 class="section-title">Cómo trabajamos</h2>
+      <p class="section-sub" style="margin:0 auto;">Un proceso claro y sin complicaciones. Desde que nos dices tu idea hasta que tu comunidad está funcionando.</p>
+    </div>
+
+    <div class="route-stops" id="routeStops">
+      <div class="route-svg-wrap">
+        <svg viewBox="0 0 1000 2800" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="routeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(6,182,212,0)" />
+              <stop offset="12%" stop-color="rgba(6,182,212,0.55)" />
+              <stop offset="88%" stop-color="rgba(6,182,212,0.55)" />
+              <stop offset="100%" stop-color="rgba(6,182,212,0)" />
+            </linearGradient>
+          </defs>
+          <path class="route-path-glow" d="M500,0 C500,120 200,150 200,320 C200,490 800,510 800,680 C800,850 200,870 200,1040 C200,1210 800,1230 800,1400 C800,1570 200,1590 200,1760 C200,1930 500,1980 500,2100" />
+          <path class="route-path" id="routePath" d="M500,0 C500,120 200,150 200,320 C200,490 800,510 800,680 C800,850 200,870 200,1040 C200,1210 800,1230 800,1400 C800,1570 200,1590 200,1760 C200,1930 500,1980 500,2100" />
+        </svg>
+      </div>
+
+      <div class="route-stop" data-side="left" style="top:14%;">
+        <div class="route-node">01</div>
+        <div class="route-card">
+          <span class="route-card-label">Paso 01</span>
+          <h3>Contacto inicial</h3>
+          <p>Háblanos de tu proyecto en Discord. Sin compromiso, sin vueltas. Cuéntanos qué necesitas y resolvemos tus dudas.</p>
+        </div>
+      </div>
+
+      <div class="route-stop" data-side="right" style="top:30%;">
+        <div class="route-card">
+          <span class="route-card-label">Paso 02</span>
+          <h3>Definimos tu proyecto</h3>
+          <p>Perfilamos juntos cada detalle: la ambientación, las mecánicas, la identidad visual. Tú tienes la visión, nosotros el plan.</p>
+        </div>
+        <div class="route-node">02</div>
+      </div>
+
+      <div class="route-stop" data-side="left" style="top:47%;">
+        <div class="route-node">03</div>
+        <div class="route-card">
+          <span class="route-card-label">Paso 03</span>
+          <h3>Diseño y desarrollo</h3>
+          <p>Construimos tu servidor con dedicación total. Probamos cada sistema, ajustamos cada detalle y te mantenemos al tanto del progreso.</p>
+        </div>
+      </div>
+
+      <div class="route-stop" data-side="right" style="top:64%;">
+        <div class="route-card">
+          <span class="route-card-label">Paso 04</span>
+          <h3>Entrega</h3>
+          <p>Te entregamos todo funcionando. Servidor configurado, comunidad lista y tú al control. Solo queda abrir las puertas.</p>
+        </div>
+        <div class="route-node">04</div>
+      </div>
+
+      <div class="route-stop" data-side="left" style="top:81%;">
+        <div class="route-node">05</div>
+        <div class="route-card">
+          <span class="route-card-label">Paso 05</span>
+          <h3>Soporte post-entrega</h3>
+          <p>No desaparecemos. Estamos disponibles para ajustes, mejoras y cualquier cosa que necesites después del lanzamiento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="desarrollo" class="dev-section-full dev-roadmap">
+  <div class="dev-bg-pattern"></div>
+  <div class="dev-bg-lines"></div>
+
+  <div class="dev-content dev-roadmap-header reveal">
+    <div>
+      <span class="section-label">En desarrollo</span>
+      <h2 class="dev-big-title">Próximos lanzamientos</h2>
+      <p class="section-sub">Proyectos en los que estamos trabajando actualmente. Cada uno está siendo diseñado y construido a medida.</p>
+    </div>
+  </div>
+
+  <div class="roadmap-pin-wrap" id="roadmapPinWrap">
+    <div class="roadmap-progress"><div class="roadmap-progress-bar" id="roadmapProgress"></div></div>
+    <div class="roadmap-viewport">
+      <div class="roadmap-track" id="roadmapTrack">
+        <div class="roadmap-line"></div>
+
+        <div class="roadmap-stop">
+          <div class="dev-card-full tilt-card">
+            <div class="dev-card-shine"></div>
+            <div class="dev-status">En progreso</div>
+            <h4>EclipseMC</h4>
+            <div class="dev-meta">
+              <span class="dev-tag ambos">Ambos</span>
+              <span class="dev-date">Lanzamiento: 2026</span>
+            </div>
+          </div>
+          <div class="roadmap-dot"></div>
+        </div>
+
+        <div class="roadmap-stop">
+          <div class="dev-card-full tilt-card">
+            <div class="dev-card-shine"></div>
+            <div class="dev-status">En progreso</div>
+            <h4>Nexora</h4>
+            <div class="dev-meta">
+              <span class="dev-tag discord">Discord</span>
+              <span class="dev-date">Lanzamiento: 2026</span>
+            </div>
+          </div>
+          <div class="roadmap-dot"></div>
+        </div>
+
+        <div class="roadmap-stop">
+          <div class="dev-card-full tilt-card">
+            <div class="dev-card-shine"></div>
+            <div class="dev-status">En progreso</div>
+            <h4>LuxorMC</h4>
+            <div class="dev-meta">
+              <span class="dev-tag discord">Discord</span>
+              <span class="dev-date">Lanzamiento: 2026</span>
+            </div>
+          </div>
+          <div class="roadmap-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="proyectos-section">
+  <div class="proyectos-intro reveal">
+    <span class="section-label">Servidores hechos</span>
+    <h2 class="section-title">Nuestros mundos en marcha</h2>
+    <p class="section-sub">Cuatro proyectos. Cuatro mundos. Cada uno con su propia identidad y su propia comunidad.</p>
+  </div>
+  <div class="proyectos-viewport" id="carouselViewport">
+    <!-- NEXTIUM -->
+    <div class="proyecto-slide" data-index="0" data-url="#">
+      <div class="proyecto-card">
+        <div class="proyecto-card-bg" style="background-image:url('assets/images/tarjeta-nextium.png');"></div>
+        <span class="proyecto-card-badge live">En vivo</span>
+        <div class="proyecto-card-meta">
+          <span class="proyecto-card-tag minecraft">Minecraft SV <span class="proyecto-card-year">2025</span></span>
+          <div class="proyecto-card-name">Nextium</div>
+        </div>
+      </div>
+    </div>
+    <!-- ECLIPSEMC -->
+    <div class="proyecto-slide" data-index="1" data-url="#">
+      <div class="proyecto-card">
+        <div class="proyecto-card-bg" style="background:linear-gradient(160deg,#0c1445 0%,#1a3a5c 40%,#0d4a6a 100%);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 120 120" fill="none" style="width:200px;height:200px;opacity:0.5;">
+              <circle cx="60" cy="60" r="44" stroke="#6ab0e6" stroke-width="2"/>
+              <circle cx="60" cy="60" r="28" stroke="#6ab0e6" stroke-width="2" fill="rgba(42,106,158,0.15)"/>
+              <circle cx="60" cy="60" r="12" fill="#6ab0e6" opacity="0.5"/>
+              <path d="M60 16v20M60 84v20M16 60h20M84 60h20" stroke="#6ab0e6" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+              <path d="M32 32l14 14M74 74l14 14M74 32l-14 14M32 74l14-14" stroke="#6ab0e6" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+            </svg>
+          </div>
+        </div>
+        <span class="proyecto-card-badge dev">En desarrollo</span>
+        <div class="proyecto-card-meta">
+          <span class="proyecto-card-tag minecraft">Minecraft SV <span class="proyecto-card-year">Próximamente</span></span>
+          <div class="proyecto-card-name">EclipseMC</div>
+        </div>
+      </div>
+    </div>
+    <!-- NEXORA -->
+    <div class="proyecto-slide" data-index="2" data-url="#">
+      <div class="proyecto-card">
+        <div class="proyecto-card-bg" style="background:linear-gradient(160deg,#0a2e2a 0%,#134e4a 40%,#0f766e 100%);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 120 120" fill="none" style="width:200px;height:200px;opacity:0.5;">
+              <rect x="14" y="14" width="92" height="92" rx="10" stroke="#5eead4" stroke-width="2"/>
+              <path d="M34 40l26 36 26-36" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M34 80l26-36 26 36" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.3"/>
+              <circle cx="60" cy="46" r="6" fill="#5eead4" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <span class="proyecto-card-badge dev">En desarrollo</span>
+        <div class="proyecto-card-meta">
+          <span class="proyecto-card-tag discord">Discord SV <span class="proyecto-card-year">Próximamente</span></span>
+          <div class="proyecto-card-name">Nexora</div>
+        </div>
+      </div>
+    </div>
+    <!-- LUXORMC -->
+    <div class="proyecto-slide" data-index="3" data-url="#">
+      <div class="proyecto-card">
+        <div class="proyecto-card-bg" style="background:linear-gradient(160deg,#2d1b00 0%,#5c3d0e 40%,#92400e 100%);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 120 120" fill="none" style="width:200px;height:200px;opacity:0.5;">
+              <path d="M60 16l36 28-14 44H38L24 44l36-28z" stroke="#fbbf24" stroke-width="2" fill="none"/>
+              <path d="M60 16v88M24 44h72" stroke="#fbbf24" stroke-width="1.5" opacity="0.25"/>
+              <circle cx="60" cy="60" r="16" stroke="#fbbf24" stroke-width="2" fill="none"/>
+              <path d="M60 44v32M44 60h32" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <span class="proyecto-card-badge dev">En desarrollo</span>
+        <div class="proyecto-card-meta">
+          <span class="proyecto-card-tag discord">Discord SV <span class="proyecto-card-year">Próximamente</span></span>
+          <div class="proyecto-card-name">LuxorMC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="proyectos-arrows">
+    <button class="proy-arrow" id="proyArrowLeft" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="proyectos-nav">
+      <div class="proy-dots" id="proyDots">
+        <button class="proy-dot active" data-slide="0"></button>
+        <button class="proy-dot" data-slide="1"></button>
+        <button class="proy-dot" data-slide="2"></button>
+        <button class="proy-dot" data-slide="3"></button>
+      </div>
+    </div>
+    <button class="proy-arrow" id="proyArrowRight" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</section>
+
+<div class="proyecto-lore" id="proyectoLore">
+  <div class="proyecto-lore-inner" id="proyectoLoreInner"></div>
+</div>
+
+<section id="discord">
+  <div class="section-wrap">
+    <div class="reveal">
+      <span class="section-label">Proyecto destacado</span>
+      <h2 class="section-title">Comunidades que cobran vida en Discord</h2>
+      <p class="section-sub">Un servidor de Discord bien diseñado es mucho más que un chat: es el hogar de tu comunidad.</p>
+    </div>
+    <div class="showcase">
+      <img src="assets/images/proyecto-estrella.png" alt="Nextium">
+      <div class="reveal reveal-delay-1">
+        <h3>Nextium — Proyecto insignia</h3>
+        <p>El proyecto estrella de Krynox Studios. Un servidor de Minecraft con comunidad en Discord sincronizada, identidad visual propia y una experiencia diseñada al detalle. Nextium representa todo lo que hacemos: crear mundos donde las comunidades realmente viven.</p>
+        <div class="showcase-tags">
+          <span>Minecraft</span>
+          <span>Discord</span>
+          <span>Identidad visual</span>
+          <span>Comunidad</span>
+        </div>
+      </div>
+    </div>
+    <!-- ═══════════════════════════════════════════════
+         WIDGET DE DISCORD EN VIVO
+         ═══════════════════════════════════════════════
+         INSTRUCCIÓN: Reemplaza 'TU_SERVER_ID_AQUI' en la
+         constante SERVER_ID del bloque JS al final del
+         archivo por el ID numérico real de tu servidor
+         de Discord. El widget debe estar activado en
+         Ajustes del servidor → Widget → Activar.
+         ═══════════════════════════════════════════════ -->
+    <div class="discord-widget glass tilt-card" id="discordWidget">
+      <div class="discord-widget-header">
+        <div class="discord-widget-status">
+          <span class="discord-widget-dot"></span>
+          <span class="discord-widget-online" id="discordOnline">—</span>
+          <span class="discord-widget-label">en línea</span>
+        </div>
+        <a href="https://discord.gg/5BDSPY7b7W" target="_blank" class="discord-widget-join">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.947 2.418-2.157 2.418z"/></svg>
+          Unirse
+        </a>
+      </div>
+      <div class="discord-widget-members" id="discordMembers">
+        <div class="discord-widget-loading">Cargando miembros…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="section-wrap">
+    <div class="section-deco">
+      <div class="section-deco-blob" style="width:350px;height:350px;background:rgba(14,165,233,0.03);top:10%;right:10%;"></div>
+    </div>
+    <div class="reveal" style="text-align:center;">
+      <span class="section-label">Fundador</span>
+      <h2 class="section-title">La persona detrás de Krynox</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;">Detrás de cada proyecto hay dedicación, visión y atención personalizada en cada detalle.</p>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:3rem;">
+      <div class="team-card featured" style="max-width:640px;width:100%;padding:2.5rem;">
+        <div class="team-avatar" style="overflow:hidden;width:72px;height:72px;">
+          <img src="assets/images/logo-marker.jpg" alt="Marker" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+          <span class="team-avatar-badge">CEO</span>
+        </div>
+        <h4 style="font-size:1.3rem;">Marker</h4>
+        <div class="team-role" style="font-size:0.85rem;">Fundador</div>
+        <p class="team-desc" style="font-size:0.9rem;">Creador de Krynox Studios. Marker supervisa cada aspecto de los proyectos, desde la visión inicial hasta los detalles finales, asegurándose de que cada servidor tenga una identidad única y una experiencia de calidad para su comunidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios" class="bg-section-alt">
+  <div class="section-wrap">
+    <div class="reveal">
+      <span class="section-label">Testimonios</span>
+      <h2 class="section-title">Lo que dicen de nosotros</h2>
+      <p class="section-sub">El mejor indicador de que hacemos bien nuestro trabajo es la satisfacción de quienes confían en nosotros.</p>
+    </div>
+    <div class="testimonials-marquee" id="testimonialsMarquee">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-card-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-quote-icon-sm">&ldquo;</div>
+            <blockquote>Krynox no solo nos construyó un servidor: nos ayudó a definir la identidad de nuestra comunidad. El trabajo en Discord y la sincronización con Minecraft transformó la experiencia de nuestros jugadores. Nuestra comunidad creció más de lo que esperábamos en los primeros meses.</blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">C</div>
+              <div>
+                <div class="testimonial-name">Carlos M.</div>
+                <div class="testimonial-handle">CraftLand Network</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-quote-icon-sm">&ldquo;</div>
+            <blockquote>"Desde el branding hasta la configuración del servidor, todo fue impecable. Mi comunidad tiene ahora un espacio propio que se siente profesional y acogedor."</blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">L</div>
+              <div>
+                <div class="testimonial-name">Laura G.</div>
+                <div class="testimonial-handle">NovaCraft</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-card-inner">
+            <div class="testimonial-stars">★★★★★</div>
+            <div class="testimonial-quote-icon-sm">&ldquo;</div>
+            <blockquote>"Necesitábamos algo que no existía y lo crearon desde cero. El resultado superó lo que imaginamos. El soporte después de la entrega también es excelente."</blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">D</div>
+              <div>
+                <div class="testimonial-name">Diego R.</div>
+                <div class="testimonial-handle">BlockZone</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-wrap">
+    <div class="reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Respuestas rápidas</h2>
+      <p class="section-sub">Lo que más nos preguntan antes de empezar un proyecto.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-question">¿Cuánto se tarda en crear un servidor?<span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Depende de lo que quieras construir. Un servidor sencillo puede estar listo en menos de una semana. Los proyectos más elaborados, con sistemas únicos y una comunidad a medida, pueden llevar de dos a cuatro semanas. Te daremos una estimación clara antes de empezar.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">¿Qué pasa si necesito cambios después de recibir mi servidor?<span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Nos aseguramos de que todo funcione antes de entregar, y ofrecemos soporte continuo para que siempre puedas contar con nosotros si surge algo. También tenemos planes de mantenimiento si quieres que estemos al tanto de tu proyecto a largo plazo.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">¿Se pueden conectar Minecraft y Discord?<span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Sí, es una de nuestras especialidades. Logramos que tu servidor de Minecraft y tu comunidad de Discord funcionen como un solo ecosistema: los rangos se sincronizan, la actividad del juego se refleja en los canales y tus jugadores tienen una experiencia unificada dentro y fuera del juego.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">No sé nada de tecnología, ¿puedo pedir un servidor igual?<span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Por supuesto. Para eso estamos. Tú nos cuentas tu idea y nosotros nos encargamos de todo el trabajo técnico. Solo necesitas tener claro qué tipo de experiencia quieres crear para tu comunidad.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-question">¿Cómo empiezo mi proyecto?<span class="faq-toggle">+</span></div>
+        <div class="faq-answer">El primer paso es unirte a nuestro Discord y contarnos tu idea. Hablamos sin compromiso, entendemos lo que necesitas y te proponemos un plan. Si te convence, empezamos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="ctaSection">
+  <div class="cta-glow" id="ctaGlow"></div>
+  <div class="reveal">
+    <h2>Tu proyecto empieza aquí</h2>
+    <p>Únete a nuestro Discord y hablemos de lo que quieres crear.</p>
+    <a href="https://discord.gg/Dc9memRfVf" target="_blank" class="btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.947 2.418-2.157 2.418z"/></svg>
+      Unirme al Discord
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+  <a href="#" class="nav-logo" style="display:flex;align-items:center;gap:8px;"><img src="assets/images/logo-empresa.jpg" alt="Krynox" style="width:28px;height:28px;border-radius:6px;object-fit:cover;">KRYNOX<span>.</span></a>
+      <p>Estudio especializado en la creación de servidores de Minecraft y Discord. Creamos la identidad, el espacio y la experiencia para tu comunidad.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navegación</h5>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+<li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#desarrollo">En Desarrollo</a></li>
+<li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#discord">Discord</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#servicios">Servidores Minecraft</a></li>
+        <li><a href="#servicios">Servidores Discord</a></li>
+        <li><a href="#servicios">Branding</a></li>
+        <li><a href="#servicios">Funcionalidades a medida</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="https://discord.gg/Dc9memRfVf" target="_blank">Discord</a></li>
+        <li><a href="https://discord.gg/Dc9memRfVf" target="_blank">Soporte</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Krynox Studios</p>
+  </div>
+</footer>
+
+<script>
+// ─── NAV TOGGLE ───
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('open'); navToggle.classList.toggle('active'); });
+document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => { navLinks.classList.remove('open'); navToggle.classList.remove('active'); }));
+
+// ─── NAV SCROLL ───
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+// ─── HERO CANVAS ───
+const canvas = document.getElementById('heroCanvas');
+if (canvas) {
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let mouseX = -1000, mouseY = -1000;
+  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas);
+  document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+  resizeCanvas();
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2.2 + 0.3;
+      this.speedX = (Math.random() - 0.5) * 0.35;
+      this.speedY = (Math.random() - 0.5) * 0.35;
+      this.alpha = Math.random() * 0.5 + 0.1;
+      this.hue = Math.random() > 0.5 ? 190 : 210; // cyan or blue
+      this.pulse = Math.random() * Math.PI * 2;
+      this.pulseSpeed = 0.01 + Math.random() * 0.02;
+    }
+    update() {
+      this.x += this.speedX; this.y += this.speedY;
+      this.pulse += this.pulseSpeed;
+      if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) this.reset();
+    }
+    draw() {
+      const glow = 0.5 + 0.5 * Math.sin(this.pulse);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * (1 + glow * 0.3), 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 80%, 60%, ${this.alpha * glow})`;
+      ctx.fill();
+      // glow ring
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 80%, 60%, ${this.alpha * 0.12 * glow})`;
+      ctx.fill();
+    }
+  }
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) { p.update(); p.draw(); }
+    // connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          const alpha = 0.06 * (1 - dist / 120);
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(6,182,212,${alpha})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    // mouse interaction
+    for (const p of particles) {
+      const dx = p.x - mouseX;
+      const dy = p.y - mouseY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 150) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouseX, mouseY);
+        ctx.strokeStyle = `rgba(6,182,212,${0.04 * (1 - dist / 150)})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ─── HERO PARALLAX ───
+(function() {
+  const hero = document.querySelector('.hero');
+  const bgLayer = document.getElementById('heroParallaxBg');
+  const midLayer = document.getElementById('heroParallaxMid');
+  if (!hero || !bgLayer || !midLayer) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  ScrollTrigger.create({
+    trigger: hero,
+    start: 'top bottom',
+    end: 'bottom top',
+    scrub: 1,
+    onUpdate: self => {
+      const p = self.progress;
+      // Far bg: slowest — drifts 60px total
+      gsap.set(bgLayer, { y: p * -60 });
+      // Mid layer: medium speed — drifts 140px total
+      gsap.set(midLayer, { y: p * -140 });
+      // Fade layers out as hero scrolls away
+      const opacity = p < 0.5 ? 1 : 1 - (p - 0.5) / 0.35;
+      const clamped = Math.max(0, Math.min(1, opacity));
+      gsap.set(bgLayer, { opacity: 0.3 + 0.7 * clamped });
+      gsap.set(midLayer, { opacity: clamped });
+    },
+  });
+
+  ScrollTrigger.refresh();
+})();
+
+// ─── COUNTERS ───
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1200;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target);
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// ─── REVEAL OBSERVER ───
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      const counters = entry.target.querySelectorAll('.counter:not(.counted)');
+      counters.forEach(c => { c.classList.add('counted'); animateCounter(c); });
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ─── CAMERA FOCUS — TEAM CARDS ───
+(function() {
+  const cards = document.querySelectorAll('.team-card');
+  if (!cards.length) return;
+  gsap.registerPlugin(ScrollTrigger);
+  cards.forEach(card => {
+    gsap.fromTo(card,
+      { filter: 'blur(6px)', scale: 0.93, opacity: 0, y: 30 },
+      {
+        filter: 'blur(0px)', scale: 1, opacity: 1, y: 0,
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%',
+          end: 'top 35%',
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+  });
+})();
+
+// ─── COUNTER OBSERVER ───
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counters = entry.target.querySelectorAll('.counter:not(.counted)');
+      counters.forEach(c => { c.classList.add('counted'); animateCounter(c); });
+    }
+  });
+}, { threshold: 0.3 });
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) counterObserver.observe(heroStats);
+
+// ─── FAQ ───
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// ─── 3D TILT ON CARDS ───
+document.querySelectorAll('.tilt-card').forEach(card => {
+  let isHovering = false;
+  card.addEventListener('mouseenter', () => { isHovering = true; });
+  card.addEventListener('mouseleave', () => {
+    isHovering = false;
+    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    card.style.transition = 'transform 0.5s ease';
+  });
+  card.addEventListener('mousemove', (e) => {
+    if (!isHovering) return;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
+    card.style.transition = 'transform 0.1s ease';
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+});
+
+// ─── PROYECTOS CAROUSEL ───
+(function() {
+  const slides = document.querySelectorAll('.proyecto-slide');
+  const viewport = document.getElementById('carouselViewport');
+  const dots = document.querySelectorAll('.proy-dot');
+  const lorePanel = document.getElementById('proyectoLore');
+  const loreInner = document.getElementById('proyectoLoreInner');
+  if (!slides.length) return;
+
+  const loreData = [
+    {
+      name: 'Nextium',
+      badge: 'live',
+      badgeLabel: 'En vivo',
+      meta: '2025 // MC + Discord',
+      text: `<p>Nextium nació de una idea clara: crear un servidor de Minecraft donde la comunidad no fuera solo un añadido, sino el corazón de la experiencia. Desde el primer bloque colocado hasta el sistema de rangos más complejo, todo en Nextium está diseñado pensando en quienes lo habitan.</p><p>Con una comunidad activa en Discord perfectamente sincronizada con el servidor, Nextium es el proyecto insignia de Krynox Studios. Cada actualización, cada evento, cada detalle busca ofrecer una experiencia que trasciende lo digital.</p><p>Nextium no es solo un servidor. Es un mundo vivo.</p>`
+    },
+    {
+      name: 'EclipseMC',
+      badge: 'dev',
+      badgeLabel: 'En desarrollo',
+      meta: 'Próximamente // MC + Discord',
+      text: `<p>EclipseMC está siendo construido desde cero con mecánicas que ningún otro servidor ha explorado. La visión es clara: ofrecer una experiencia de Minecraft que se sienta fresca, desafiante y profundamente social.</p><p>Actualmente en desarrollo, EclipseMC contará con sistemas de progresión únicos, un mundo cuidadosamente equilibrado y una comunidad que crece incluso antes del lanzamiento. Cada sistema se prueba, se ajusta y se perfecciona para garantizar que la experiencia sea impecable desde el día uno.</p><p>EclipseMC llegará pronto. Y cuando lo haga, cambiará las reglas del juego.</p>`
+    },
+    {
+      name: 'Nexora',
+      badge: 'dev',
+      badgeLabel: 'En desarrollo',
+      meta: 'Próximamente // Discord',
+      text: `<p>Nexora es más que un servidor de Discord: es un concepto. Un espacio digital pensado para ser el hogar de una comunidad vibrante, con una identidad visual única y una organización que hace que cada interacción fluya de manera natural.</p><p>Cada canal, cada rol, cada automatización está siendo diseñada para crear un ecosistema donde los miembros no solo participen, sino que realmente pertenezcan. Nexora será un lugar al que quieras volver cada día.</p><p>Estamos construyendo Nexora para que sea el estándar de lo que una comunidad de Discord puede ser.</p>`
+    },
+    {
+      name: 'LuxorMC',
+      badge: 'dev',
+      badgeLabel: 'En desarrollo',
+      meta: 'Próximamente // Discord',
+      text: `<p>LuxorMC nace de la creencia de que las mejores comunidades se construyen sobre la colaboración y la creatividad. Este proyecto de Discord está siendo diseñado como un punto de encuentro donde jugadores y creadores puedan compartir, inspirarse y crecer juntos.</p><p>Con un enfoque en la calidad sobre la cantidad, LuxorMC prioriza las conexiones genuinas sobre el ruido. Cada elemento, desde la estructura de canales hasta los eventos comunitarios, está pensado para fomentar interacciones significativas.</p><p>LuxorMC está en desarrollo, pero su comunidad ya está tomando forma.</p>`
+    }
+  ];
+
+  const total = slides.length;
+  let current = 0;
+  let isAnimating = false;
+  let wasDrag = false;
+  let loreOpen = false;
+
+  function update() {
+    slides.forEach((s, i) => {
+      s.classList.remove('prev', 'active', 'next', 'hidden');
+      if (i === (current - 1 + total) % total) s.classList.add('prev');
+      else if (i === current) s.classList.add('active');
+      else if (i === (current + 1) % total) s.classList.add('next');
+      else s.classList.add('hidden');
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    if (loreOpen) closeLore();
+  }
+
+  function goTo(index) {
+    if (isAnimating) return;
+    isAnimating = true;
+    current = (index + total) % total;
+    update();
+    setTimeout(() => { isAnimating = false; }, 620);
+  }
+
+  function openLore() {
+    const data = loreData[current];
+    if (!data) return;
+    loreInner.innerHTML = `
+      <span class="proyecto-lore-badge ${data.badge}">${data.badgeLabel}</span>
+      <h3>${data.name}</h3>
+      <div class="proyecto-lore-meta">${data.meta}</div>
+      <div class="proyecto-lore-text">${data.text}</div>
+      <button class="proyecto-lore-close" id="proyectoLoreClose">Cerrar <span>←</span></button>
+    `;
+    lorePanel.classList.add('open');
+    loreOpen = true;
+    document.getElementById('proyectoLoreClose').addEventListener('click', closeLore);
+  }
+
+  function closeLore() {
+    lorePanel.classList.remove('open');
+    loreOpen = false;
+  }
+
+  // Click on cards
+  slides.forEach(s => {
+    s.addEventListener('click', (e) => {
+      if (wasDrag) { wasDrag = false; return; }
+      if (s.classList.contains('active')) {
+        openLore();
+      } else if (s.classList.contains('prev') || s.classList.contains('next')) {
+        goTo(parseInt(s.dataset.index));
+      }
+    });
+  });
+
+  dots.forEach(d => d.addEventListener('click', () => goTo(parseInt(d.dataset.slide))));
+
+  // Arrow buttons
+  const arrowLeft = document.getElementById('proyArrowLeft');
+  const arrowRight = document.getElementById('proyArrowRight');
+  if (arrowLeft) arrowLeft.addEventListener('click', () => goTo(current - 1));
+  if (arrowRight) arrowRight.addEventListener('click', () => goTo(current + 1));
+
+  if (viewport) {
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let isDragging = false;
+
+    viewport.addEventListener('mousedown', (e) => {
+      dragStartX = e.screenX;
+      dragStartY = e.screenY;
+      isDragging = false;
+    });
+
+    viewport.addEventListener('mousemove', (e) => {
+      if (e.buttons !== 1) return;
+      const dx = e.screenX - dragStartX;
+      const dy = e.screenY - dragStartY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) isDragging = true;
+    });
+
+    viewport.addEventListener('mouseup', (e) => {
+      if (!isDragging) { isDragging = false; return; }
+      isDragging = false;
+      wasDrag = true;
+      const diff = dragStartX - e.screenX;
+      if (Math.abs(diff) > 15) {
+        if (diff > 0) goTo(current + 1);
+        else goTo(current - 1);
+      }
+    });
+
+    viewport.addEventListener('mouseleave', () => { isDragging = false; });
+
+    let touchStartX = 0;
+    viewport.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    viewport.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 15) {
+        if (diff > 0) goTo(current + 1);
+        else goTo(current - 1);
+      }
+    }, { passive: true });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  });
+
+  update();
+})();
+
+// ─── SERVICES PINNED SCROLL ───
+(function() {
+  const isDesktop = window.innerWidth > 820;
+  if (!isDesktop) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const steps = document.querySelectorAll('.services-pin-step');
+  const pinView = document.getElementById('servicesPinView');
+  const progressFill = document.getElementById('pinProgressFill');
+  const dots = document.querySelectorAll('.services-pin-dot');
+  const pinWrap = document.getElementById('servicesPinWrap');
+  if (!steps.length || !pinView || !pinWrap) return;
+
+  // Init — show first step, hide others
+  gsap.set(pinView, { opacity: 1, y: 0, scale: 1 });
+  steps.forEach((s, i) => gsap.set(s, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 20 }));
+
+  ScrollTrigger.create({
+    trigger: pinWrap,
+    start: 'top top',
+    end: '+=400%',
+    pin: true,
+    pinSpacing: false,
+    scrub: 1.2,
+    invalidateOnRefresh: true,
+    onUpdate: (self) => {
+      const progress = self.progress;
+      const stepIndex = Math.min(3, Math.floor(progress * 4));
+
+      steps.forEach((s, idx) => {
+        const isCurrent = idx === stepIndex;
+        const isPast = idx < stepIndex;
+        gsap.set(s, {
+          opacity: isCurrent ? 1 : 0,
+          visibility: isCurrent ? 'visible' : 'hidden',
+          zIndex: isCurrent ? 2 : 0,
+          y: isCurrent ? 0 : isPast ? -18 : 18,
+          scale: isCurrent ? 1 : 0.96,
+        });
+      });
+
+      if (progressFill) progressFill.style.width = `${progress * 100}%`;
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === stepIndex));
+    },
+  });
+
+  ScrollTrigger.refresh();
+})();
+
+// ─── PROCESO — MAPA DE RUTA ───
+(function() {
+  const stopsContainer = document.getElementById('routeStops');
+  const pathEl = document.getElementById('routePath');
+  if (!stopsContainer || !pathEl) return;
+
+  const stops = stopsContainer.querySelectorAll('.route-stop');
+  if (!stops.length) return;
+
+  const isMobile = window.innerWidth <= 820;
+  if (isMobile) {
+    // On mobile, just show everything at once
+    stops.forEach(s => s.classList.add('visible'));
+    gsap.set(pathEl, { strokeDashoffset: 0 });
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Set up SVG path drawing
+  const pathLength = pathEl.getTotalLength();
+  gsap.set(pathEl, {
+    strokeDasharray: pathLength,
+    strokeDashoffset: pathLength,
+  });
+
+  // Draw path progressively across section scroll
+  ScrollTrigger.create({
+    trigger: stopsContainer,
+    start: 'top 85%',
+    end: 'bottom 25%',
+    scrub: 1.2,
+    onUpdate: self => {
+      gsap.set(pathEl, { strokeDashoffset: pathLength * (1 - self.progress) });
+    },
+  });
+
+  // Each stop: activate when its vertical center enters viewport
+  stops.forEach((stop, i) => {
+    ScrollTrigger.create({
+      trigger: stop,
+      start: 'top 70%',
+      end: 'bottom 40%',
+      toggleClass: { targets: stop, className: 'visible' },
+      toggleActions: 'play reverse play reverse',
+    });
+  });
+
+  ScrollTrigger.refresh();
+})();
+
+// ─── ROADMAP — HORIZONTAL SCROLL ───
+(function() {
+  const isMobile = window.innerWidth <= 820;
+  const wrap = document.getElementById('roadmapPinWrap');
+  const track = document.getElementById('roadmapTrack');
+  const progressBar = document.getElementById('roadmapProgress');
+  const dots = document.querySelectorAll('.roadmap-dot');
+  if (!wrap || !track) return;
+
+  if (isMobile) {
+    // Native horizontal scroll — activate dots via IntersectionObserver
+    if (dots.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          } else {
+            entry.target.classList.remove('active');
+          }
+        });
+      }, { root: track.parentElement, threshold: 0.6 });
+      dots.forEach(d => obs.observe(d));
+    }
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Horizontal translation
+  gsap.to(track, {
+    x: () => -(track.scrollWidth - wrap.offsetWidth),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: wrap,
+      start: 'top top',
+      end: () => '+=' + (track.scrollWidth - wrap.offsetWidth),
+      pin: true,
+      scrub: 1,
+      invalidateOnRefresh: true,
+      onUpdate: self => {
+        const p = self.progress;
+        if (progressBar) progressBar.style.width = p * 100 + '%';
+        // Activate dot for the nearest stop
+        dots.forEach((d, i) => {
+          const seg = 1 / dots.length;
+          d.classList.toggle('active', p >= i * seg && p < (i + 1) * seg);
+        });
+      },
+    },
+  });
+
+  // Initial state: first dot active, progress 0
+  if (dots.length) dots[0].classList.add('active');
+
+  ScrollTrigger.refresh();
+})();
+
+// ─── WIDGET DE DISCORD EN VIVO ───
+(function() {
+  /* ═══════════════════════════════════════════════════════
+     ★ PEGA AQUÍ EL ID DE TU SERVIDOR DE DISCORD ★
+     Ejemplo:  const SERVER_ID = '123456789012345678';
+     ═══════════════════════════════════════════════════════ */
+  const SERVER_ID = '1489561198054867087';
+
+  const onlineEl = document.getElementById('discordOnline');
+  const membersEl = document.getElementById('discordMembers');
+  const dotEl = document.querySelector('.discord-widget-dot');
+  if (!onlineEl || !membersEl) return;
+
+  async function fetchWidget() {
+    try {
+      const res = await fetch(`https://discord.com/api/guilds/${SERVER_ID}/widget.json`);
+      if (!res.ok) throw new Error('Widget no disponible');
+      const data = await res.json();
+
+      const onlineCount = data.members ? data.members.filter(m => m.status !== 'offline').length : 0;
+      onlineEl.textContent = onlineCount;
+
+      if (dotEl) {
+        dotEl.style.background = onlineCount > 0 ? '#22c55e' : 'rgba(255,255,255,0.2)';
+      }
+
+      if (data.members && data.members.length > 0) {
+        const online = data.members.filter(m => m.status !== 'offline');
+        // Show up to 20 members
+        const show = online.slice(0, 20);
+        membersEl.innerHTML = show.map(m => {
+          const avatarUrl = m.avatarUrl
+            ? m.avatarUrl
+            : `https://cdn.discordapp.com/embed/avatars/${parseInt(m.discriminator || '0') % 5}.png`;
+          return `<div class="discord-member">
+            <img class="discord-member-avatar" src="${avatarUrl}" alt="${m.username}" loading="lazy" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
+            <span class="discord-member-status ${m.status}"></span>
+            <span>${m.username}</span>
+          </div>`;
+        }).join('');
+      } else {
+        membersEl.innerHTML = `<span class="discord-widget-loading">No hay miembros conectados</span>`;
+      }
+    } catch {
+      onlineEl.textContent = '—';
+      if (dotEl) dotEl.style.background = 'rgba(255,255,255,0.15)';
+      const widgetUrl = `https://discord.com/api/guilds/${SERVER_ID}/widget.json`;
+      membersEl.innerHTML = `
+        <div class="discord-widget-error">
+          <span>Widget no disponible</span>
+          <a href="https://discord.gg/5BDSPY7b7W" target="_blank" class="discord-widget-join" style="padding:0.3rem 0.7rem;font-size:0.68rem;">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.947 2.418-2.157 2.418z"/></svg>
+            Unirse
+          </a>
+        </div>`;
+    }
+  }
+
+  // Initial fetch
+  fetchWidget();
+  // Refresh every 10 seconds
+  setInterval(fetchWidget, 10000);
+})();
+
+// ─── TESTIMONIALS MARQUEE ───
+(function() {
+  const marquee = document.getElementById('testimonialsMarquee');
+  const track = document.getElementById('marqueeTrack');
+  if (!marquee || !track || !track.children.length) return;
+
+  // Duplicate cards for seamless loop
+  [...track.children].forEach(c => track.appendChild(c.cloneNode(true)));
+
+  const half = track.scrollWidth / 2;
+  let autoTween = null, inertiaTween = null;
+  let isDown = false, isHovered = false;
+  let startX = 0, startScrollX = 0, prevX = 0, prevTime = 0;
+  let velocities = [];
+  let resumeTimer = null;
+  let pointerId = null;
+
+  function wrapX(x) {
+    x = x % half;
+    if (x > 0) x -= half;
+    if (x <= -half) x += half;
+    return x;
+  }
+
+  function startAutoScroll() {
+    stopAutoScroll();
+    gsap.set(track, { x: wrapX(gsap.getProperty(track, 'x')) });
+    autoTween = gsap.to(track, {
+      x: -half,
+      duration: 40,
+      ease: 'none',
+      repeat: -1,
+    });
+  }
+
+  function stopAutoScroll() {
+    if (autoTween) { autoTween.kill(); autoTween = null; }
+  }
+
+  function resumeAutoScroll() {
+    if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+    if (isHovered) return;
+    startAutoScroll();
+  }
+
+  function pauseAutoScroll() {
+    stopAutoScroll();
+    if (inertiaTween) { inertiaTween.kill(); inertiaTween = null; }
+  }
+
+  function onPointerDown(e) {
+    if (e.button && e.button !== 0) return;
+    isDown = true; pointerId = e.pointerId;
+    pauseAutoScroll();
+    marquee.setPointerCapture(e.pointerId);
+    const cx = e.clientX;
+    startX = cx; startScrollX = gsap.getProperty(track, 'x');
+    prevX = cx; prevTime = performance.now();
+    velocities = [];
+  }
+
+  function onPointerMove(e) {
+    if (!isDown) return;
+    const cx = e.clientX; const now = performance.now();
+    const dt = now - prevTime;
+    if (dt > 5) {
+      velocities.push({ v: (cx - prevX) / dt, t: now });
+      if (velocities.length > 8) velocities.shift();
+    }
+    gsap.set(track, { x: wrapX(startScrollX + (cx - startX)) });
+    prevX = cx; prevTime = now;
+  }
+
+  function onPointerUp() {
+    if (!isDown) return;
+    isDown = false;
+    marquee.releasePointerCapture(pointerId);
+    pointerId = null;
+
+    if (velocities.length) {
+      const now = performance.now();
+      const recent = velocities.filter(v => now - v.t < 300);
+      if (recent.length) {
+        const avg = recent.reduce((s, v) => s + v.v, 0) / recent.length;
+        const vx = avg * 400;
+        if (Math.abs(vx) > 5) {
+          const curX = gsap.getProperty(track, 'x');
+          inertiaTween = gsap.to(track, {
+            x: curX + vx,
+            duration: 1.2,
+            ease: 'power3.out',
+            onUpdate: function() {
+              gsap.set(track, { x: wrapX(gsap.getProperty(track, 'x')) });
+            },
+            onComplete: resumeAutoScroll,
+          });
+          return;
+        }
+      }
+    }
+    resumeTimer = setTimeout(resumeAutoScroll, 800);
+  }
+
+  // Hover pause
+  marquee.addEventListener('mouseenter', () => { isHovered = true; pauseAutoScroll(); });
+  marquee.addEventListener('mouseleave', () => {
+    isHovered = false;
+    if (!isDown) resumeTimer = setTimeout(resumeAutoScroll, 600);
+  });
+
+  // Pointer events
+  marquee.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+
+  // Prevent text selection while dragging
+  marquee.addEventListener('dragstart', e => e.preventDefault());
+
+  gsap.set(track, { x: 0 });
+  startAutoScroll();
+})();
+
+// ─── CTA MOUSE GLOW ───
+(function() {
+  const section = document.getElementById('ctaSection');
+  const glow = document.getElementById('ctaGlow');
+  if (!section || !glow) return;
+  const state = { x: -200, y: -200 };
+  const target = { x: -200, y: -200 };
+  function onMove(e) {
+    const rect = section.getBoundingClientRect();
+    target.x = e.clientX - rect.left;
+    target.y = e.clientY - rect.top;
+  }
+  gsap.ticker.add(() => {
+    state.x += (target.x - state.x) * 0.08;
+    state.y += (target.y - state.y) * 0.08;
+    gsap.set(glow, { left: state.x, top: state.y });
+  });
+  section.addEventListener('mousemove', onMove);
+  section.addEventListener('mouseleave', () => {
+    target.x = -200; target.y = -200;
+  });
+})();
+</script>
+</body>
+</html>
